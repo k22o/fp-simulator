@@ -1,0 +1,73 @@
+# AGENTS.md
+
+このリポジトリでコードを書くときのルールです。
+
+## 目次
+
+- [CSS](#css)
+  - [セレクタと命名](#セレクタと命名)
+  - [余白](#余白)
+  - [単位とフォント](#単位とフォント)
+  - [レスポンシブ](#レスポンシブ)
+  - [プロパティの記載順](#プロパティの記載順)
+  - [ネストとSCSS](#ネストとscss)
+
+## CSS
+
+[CSSコーディングルール](https://github.com/k22o/html_css_samples/blob/master/css-rules.md)に従います。
+以下はその要約です。食い違う場合や判断に迷う場合は、リンク先を優先します。
+
+### セレクタと命名
+
+- スタイルはclassで指定する。idとタグセレクタは使わない。
+- `*` や `body` などのベーススタイルに限り、タグセレクタを使ってよい。
+- BEM記法とlowerCamelCaseを組み合わせる（例: `.cardList__item--active`）。
+- ModifierはBlockかElementに付ける。
+- Blockにするのは、明示的な役割を持ち、さまざまな場所で繰り返し使う汎用的な部品とする。
+
+### 余白
+
+- `margin-top` を基本とし、`margin-bottom` は使わない。
+- 隣り合う要素の間隔は、後続の要素に `margin-top` を付けて空ける。
+- FlexboxとGridの間隔には `gap` を使う。
+- Block自体には `margin` を設定しない。外側の余白は、配置する側（親やElement）で指定する。
+- 要素間の余白は `margin`、セクション間の余白は `padding` で指定する。
+
+### 単位とフォント
+
+| 用途 | 単位 |
+|---|---|
+| `font-size` | `rem` |
+| `line-height` | 単位なし |
+| レイアウトの余白・幅 | `px` / `%` |
+| コンポーネント内部の余白・幅 | `px` / `rem` |
+| 文字サイズに連動させるもの（アイコンなど） | `em` |
+| ブレークポイント | `px` |
+
+- `em` は、文字サイズとの連動が明確に必要な場合だけ使う。
+- 太字は `bold` ではなく `font-weight: 700` と書く。
+
+### レスポンシブ
+
+モバイル向けを基本として書き、`min-width` のメディアクエリで広い画面に対応します。
+
+| 名称 | 値 |
+|---|---|
+| tablet | `768px` |
+| desktop | `1024px` |
+| wide | `1280px` |
+
+### プロパティの記載順
+
+1. ポジション: `position`、`top`、`right`、`bottom`、`left`、`z-index`
+2. ボックス: `display`、`flex-direction`、`justify-content`、`align-items`、`gap`、`grid-template-*`、
+   `width`、`height`、`margin`、`padding`、`overflow`
+3. テキスト: `font-size`、`font-weight`、`line-height`、`letter-spacing`、`text-align`、`color`
+4. 装飾: `background`、`border`、`border-radius`、`box-shadow`、`opacity`
+5. アニメーション: `transition`、`animation`、`transform`
+
+### ネストとSCSS
+
+- ネストは3階層までとする。それより深くなる場合はclassを分ける。
+- 現在は素のCSSを使っているため、コメントは `/* */` で書く。
+- SCSSを導入した場合は、変数を `_variables.scss`、mixinを `_mixins.scss` に分け、コメントは `//` で書く。

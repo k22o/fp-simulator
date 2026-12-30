@@ -19,7 +19,7 @@ const getErrorMessage = (input: HTMLInputElement): string => {
  * 数値の入力欄を読み取り、エラーの表示も更新する。不正な入力ならnullを返す。
  * 入力欄にはmin・max・stepを指定し、エラー表示用の要素のidをaria-describedbyに書く。
  */
-export const readNumberField = (input: HTMLInputElement): number | null => {
+const readNumberField = (input: HTMLInputElement): number | null => {
   const message = getErrorMessage(input);
   const error = getElement(
     document,
@@ -30,4 +30,23 @@ export const readNumberField = (input: HTMLInputElement): number | null => {
   if (error.textContent !== message) error.textContent = message;
   input.setAttribute("aria-invalid", String(message !== ""));
   return message === "" ? input.valueAsNumber : null;
+};
+
+/**
+ * フォーム内の複数の入力欄を、idを指定してまとめて読み取る。1つでも不正ならnullを返す。
+ */
+export const readNumberFields = <Id extends string>(
+  form: HTMLFormElement,
+  ids: readonly Id[],
+): Record<Id, number> | null => {
+  // 途中で打ち切ると後ろの欄のエラー表示が更新されないため、必ずすべて読む
+  const entries = ids.map(
+    (id) =>
+      [
+        id,
+        readNumberField(getElement(form, `#${id}`, HTMLInputElement)),
+      ] as const,
+  );
+  if (entries.some(([, value]) => value === null)) return null;
+  return Object.fromEntries(entries) as Record<Id, number>;
 };

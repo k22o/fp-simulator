@@ -44,6 +44,12 @@ body {
   }
 }
 
+.fieldList--pair {
+  @media screen and (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .field__label {
   font-weight: 700;
 }
@@ -88,4 +94,28 @@ body {
 .card__value {
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+/* 横に長い表 */
+.scrollArea {
+  overflow-x: auto;
+}
+
+.dataTable {
+  border-collapse: collapse;
+}
+
+.dataTable__cell {
+  padding: 8px 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid #888;
+}
+
+/* 横にスクロールしても項目名が見えるように固定する */
+.dataTable__cell--heading {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  background: Canvas;
 }

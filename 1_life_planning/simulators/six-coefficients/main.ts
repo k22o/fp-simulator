@@ -1,6 +1,6 @@
 import { getElement } from "../../../shared/dom";
 import { formatYen } from "../../../shared/format";
-import { readNumberField } from "../../../shared/numberField";
+import { readNumberFields } from "../../../shared/numberField";
 import {
   applyCoefficient,
   type Coefficient,
@@ -9,9 +9,6 @@ import {
 } from "./calc";
 
 const form = getElement(document, "#form", HTMLFormElement);
-const amountInput = getElement(form, "#amount", HTMLInputElement);
-const rateInput = getElement(form, "#rate", HTMLInputElement);
-const yearsInput = getElement(form, "#years", HTMLInputElement);
 const result = getElement(document, "#result", HTMLElement);
 const list = getElement(result, "#resultList", HTMLElement);
 const template = getElement(document, "#cardTemplate", HTMLTemplateElement);
@@ -37,17 +34,13 @@ const createCard = (
 };
 
 const update = () => {
-  const amount = readNumberField(amountInput);
-  const ratePercent = readNumberField(rateInput);
-  const years = readNumberField(yearsInput);
-
-  const isInvalid = amount === null || ratePercent === null || years === null;
-  result.hidden = isInvalid;
-  if (isInvalid) return;
+  const values = readNumberFields(form, ["amount", "rate", "years"]);
+  result.hidden = values === null;
+  if (values === null) return;
 
   list.replaceChildren(
     ...COEFFICIENTS.map((coefficient) =>
-      createCard(coefficient, amount, ratePercent / 100, years),
+      createCard(coefficient, values.amount, values.rate / 100, values.years),
     ),
   );
 };

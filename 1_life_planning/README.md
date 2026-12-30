@@ -7,8 +7,8 @@
 
 ## ノート
 
-まだありません。`notes/` に追加します。
+- [6つの係数](notes/six-coefficients.md)
 
 ## 計算UI
 
-まだありません。`simulators/` に追加します。
+- [6つの係数](https://k22o.github.io/fp-simulator/1_life_planning/simulators/six-coefficients/)

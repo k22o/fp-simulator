@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>6つの係数 | FP3級 計算シミュレーター</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p><a href="../../../">トップページ</a></p>
+      <h1 class="page__title">6つの係数</h1>
+      <p class="page__text">
+        金額・年利・年数を入力すると、6つの係数と、金額に係数を掛けた結果を表示します。
+      </p>
+
+      <section class="page__section">
+        <h2 class="page__heading">条件</h2>
+        <form class="page__body fieldList" id="form" novalidate>
+          <div class="field">
+            <label class="field__label" for="amount">金額（円）</label>
+            <input
+              class="field__input"
+              id="amount"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="1000000000"
+              step="1"
+              value="1000000"
+              required
+              aria-describedby="amountError"
+            />
+            <p class="field__error" id="amountError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="rate">年利（%）</label>
+            <input
+              class="field__input"
+              id="rate"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="10"
+              step="0.01"
+              value="2"
+              required
+              aria-describedby="rateError"
+            />
+            <p class="field__error" id="rateError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="years">年数（年）</label>
+            <input
+              class="field__input"
+              id="years"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="50"
+              step="1"
+              value="10"
+              required
+              aria-describedby="yearsError"
+            />
+            <p class="field__error" id="yearsError" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="page__section" id="result" hidden>
+        <h2 class="page__heading">結果</h2>
+        <p class="page__text">
+          試験の係数表に合わせ、小数点以下3桁に四捨五入した係数で計算しています。積立や受取は、毎年末に1回行う前提です。
+        </p>
+        <ul class="page__body cardList" id="resultList"></ul>
+      </section>
+
+      <template id="cardTemplate">
+        <li class="card">
+          <h3 class="card__title" data-text="name"></h3>
+          <p class="card__text" data-text="usage"></p>
+          <p class="card__value" data-text="amount"></p>
+          <p class="card__text">係数: <span data-text="coefficient"></span></p>
+          <p class="card__text">
+            係数を丸めない場合: <span data-text="exactAmount"></span>
+          </p>
+        </li>
+      </template>
+    </main>
+  </body>
+</html>

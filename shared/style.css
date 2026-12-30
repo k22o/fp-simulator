@@ -1,3 +1,9 @@
+/* ベース */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
 :root {
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
@@ -8,4 +14,78 @@ body {
   max-width: 768px;
   margin: 0 auto;
   padding: 24px;
+}
+
+/* ページ全体の配置 */
+.page__title {
+  font-size: 1.5rem;
+}
+
+.page__section {
+  padding-top: 32px;
+}
+
+.page__heading {
+  font-size: 1.25rem;
+}
+
+.page__text,
+.page__body {
+  margin-top: 16px;
+}
+
+/* 入力欄 */
+.fieldList {
+  display: grid;
+  gap: 16px;
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.field__label {
+  font-weight: 700;
+}
+
+.field__input {
+  width: 100%;
+  padding: 8px;
+  font-size: 1rem;
+}
+
+.field__error {
+  font-size: 0.875rem;
+  color: light-dark(#b00020, #ff8a80);
+}
+
+/* 結果のカード */
+.cardList {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid #888;
+  border-radius: 4px;
+}
+
+.card__title {
+  font-size: 1rem;
+}
+
+.card__text {
+  font-size: 0.875rem;
+}
+
+.card__value {
+  font-size: 1.5rem;
+  font-weight: 700;
 }

@@ -50,6 +50,11 @@ body {
   }
 }
 
+/* 複数列のときも1行を占める */
+.field--full {
+  grid-column: 1 / -1;
+}
+
 .field__label {
   font-weight: 700;
 }

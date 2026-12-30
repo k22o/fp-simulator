@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>債券の利回り | FP3級 計算シミュレーター</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p><a href="../../../">トップページ</a></p>
+      <h1 class="page__title">債券の利回り</h1>
+      <p class="page__text">
+        固定利付債の4つの利回りを、単利で計算します。税金や手数料は考えません。
+      </p>
+      <p class="page__text">
+        価格は額面100円当たりの金額で入力します。発行時に買った債券を途中で売る場合は、購入価格に発行価格を入力します。
+      </p>
+      <p class="page__text">
+        利回りごとに必要な欄だけを使って計算します。所有期間が残存期間より長いなど、期間どうしの食い違いは確認しません。
+      </p>
+
+      <section class="page__section">
+        <h2 class="page__heading">条件</h2>
+        <form class="page__body fieldList fieldList--pair" id="form" novalidate>
+          <div class="field field--full">
+            <label class="field__label" for="couponRate">表面利率（%）</label>
+            <input
+              class="field__input"
+              id="couponRate"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="100"
+              step="any"
+              value="1.2"
+              required
+              aria-describedby="couponRateError"
+            />
+            <p class="field__error" id="couponRateError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="issuePrice">発行価格（円）</label>
+            <input
+              class="field__input"
+              id="issuePrice"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              max="1000"
+              step="any"
+              value="99"
+              required
+              aria-describedby="issuePriceError"
+            />
+            <p class="field__error" id="issuePriceError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="term">発行から償還までの期間（年）</label>
+            <input
+              class="field__input"
+              id="term"
+              type="number"
+              inputmode="decimal"
+              min="0.1"
+              max="100"
+              step="any"
+              value="10"
+              required
+              aria-describedby="termError"
+            />
+            <p class="field__error" id="termError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="purchasePrice">購入価格（円）</label>
+            <input
+              class="field__input"
+              id="purchasePrice"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              max="1000"
+              step="any"
+              value="98"
+              required
+              aria-describedby="purchasePriceError"
+            />
+            <p class="field__error" id="purchasePriceError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="remainingYears">購入から償還までの残存期間（年）</label>
+            <input
+              class="field__input"
+              id="remainingYears"
+              type="number"
+              inputmode="decimal"
+              min="0.1"
+              max="100"
+              step="any"
+              value="5"
+              required
+              aria-describedby="remainingYearsError"
+            />
+            <p class="field__error" id="remainingYearsError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="salePrice">売却価格（円）</label>
+            <input
+              class="field__input"
+              id="salePrice"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              max="1000"
+              step="any"
+              value="99"
+              required
+              aria-describedby="salePriceError"
+            />
+            <p class="field__error" id="salePriceError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="holdingYears">購入から売却までの所有期間（年）</label>
+            <input
+              class="field__input"
+              id="holdingYears"
+              type="number"
+              inputmode="decimal"
+              min="0.1"
+              max="100"
+              step="any"
+              value="2"
+              required
+              aria-describedby="holdingYearsError"
+            />
+            <p class="field__error" id="holdingYearsError" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="page__section" id="result" hidden>
+        <h2 class="page__heading">結果</h2>
+        <p class="page__text">
+          小数点以下第3位を四捨五入しています。年間利子は、額面100円当たりの金額（100円 × 表面利率）です。
+        </p>
+        <ul class="page__body cardList">
+          <li class="card">
+            <h3 class="card__title">応募者利回り</h3>
+            <p class="card__text">（年間利子 ＋ (100 − 発行価格) ÷ 償還までの期間）÷ 発行価格 × 100</p>
+            <p class="card__value" id="subscriber"></p>
+            <p class="card__text">発行時に買い、償還まで持つ場合</p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">最終利回り</h3>
+            <p class="card__text">（年間利子 ＋ (100 − 購入価格) ÷ 残存期間）÷ 購入価格 × 100</p>
+            <p class="card__value" id="maturity"></p>
+            <p class="card__text">発行後に市場で買い、償還まで持つ場合</p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">所有期間利回り</h3>
+            <p class="card__text">（年間利子 ＋ (売却価格 − 購入価格) ÷ 所有期間）÷ 購入価格 × 100</p>
+            <p class="card__value" id="holding"></p>
+            <p class="card__text">償還の前に売る場合</p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">直接利回り</h3>
+            <p class="card__text">年間利子 ÷ 購入価格 × 100</p>
+            <p class="card__value" id="direct"></p>
+            <p class="card__text">利子だけを見る場合。差益や差損は含めない</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

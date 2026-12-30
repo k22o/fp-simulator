@@ -1,3 +1,5 @@
+import { roundTo } from "../../../shared/round";
+
 /** 金額（万円）と、1年ごとの変動率（2%なら0.02） */
 export type Item = { amount: number; rate: number };
 
@@ -20,14 +22,8 @@ export type CashFlowYear = {
   balance: number;
 };
 
-/**
- * 万円未満を四捨五入する。負の数は、符号を除いた大きさで四捨五入する（-60.5 → -61）。
- * 252.5が252.49999…になるような小数の誤差で切り捨てられないよう、先に誤差を落とす。
- */
-const roundAmount = (value: number): number => {
-  const magnitude = Math.round(Number(Math.abs(value).toFixed(6)));
-  return value < 0 && magnitude > 0 ? -magnitude : magnitude;
-};
+/** 万円未満を四捨五入する */
+const roundAmount = (value: number): number => roundTo(value, 0);
 
 /** 基準年の金額から、指定した年数が経ったときの金額を求める */
 export const projectAmount = ({ amount, rate }: Item, years: number): number =>

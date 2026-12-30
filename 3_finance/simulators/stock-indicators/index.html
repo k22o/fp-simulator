@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>株式の指標 | FP3級 計算シミュレーター</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p><a href="../../../">トップページ</a></p>
+      <h1 class="page__title">株式の指標</h1>
+      <p class="page__text">
+        株価と、1株当たりの純利益・純資産・配当金から、5つの指標を計算します。
+      </p>
+      <p class="page__text">
+        問題文に会社全体の金額しかない場合は、発行済株式数で割って1株当たりの金額にしてから入力します。
+      </p>
+
+      <section class="page__section">
+        <h2 class="page__heading">条件</h2>
+        <form class="page__body fieldList fieldList--pair" id="form" novalidate>
+          <div class="field">
+            <label class="field__label" for="price">株価（円）</label>
+            <input
+              class="field__input"
+              id="price"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              max="1000000"
+              step="any"
+              value="2000"
+              required
+              aria-describedby="priceError"
+            />
+            <p class="field__error" id="priceError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="earnings">1株当たり純利益（円）</label>
+            <input
+              class="field__input"
+              id="earnings"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              max="1000000"
+              step="any"
+              value="125"
+              required
+              aria-describedby="earningsError"
+            />
+            <p class="field__error" id="earningsError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="netAssets">1株当たり純資産（円）</label>
+            <input
+              class="field__input"
+              id="netAssets"
+              type="number"
+              inputmode="decimal"
+              min="0.01"
+              max="1000000"
+              step="any"
+              value="1600"
+              required
+              aria-describedby="netAssetsError"
+            />
+            <p class="field__error" id="netAssetsError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="dividend">1株当たり年間配当金（円）</label>
+            <input
+              class="field__input"
+              id="dividend"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              max="1000000"
+              step="any"
+              value="50"
+              required
+              aria-describedby="dividendError"
+            />
+            <p class="field__error" id="dividendError" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="page__section" id="result" hidden>
+        <h2 class="page__heading">結果</h2>
+        <p class="page__text">小数点以下第3位を四捨五入しています。</p>
+        <ul class="page__body cardList">
+          <li class="card">
+            <h3 class="card__title">PER（株価収益率）</h3>
+            <p class="card__text">株価 ÷ 1株当たり純利益</p>
+            <p class="card__value" id="per"></p>
+            <p class="card__text">株価が利益の何倍か。低いほど割安</p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">PBR（株価純資産倍率）</h3>
+            <p class="card__text">株価 ÷ 1株当たり純資産</p>
+            <p class="card__value" id="pbr"></p>
+            <p class="card__text">株価が純資産の何倍か。低いほど割安</p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">ROE（自己資本利益率）</h3>
+            <p class="card__text">1株当たり純利益 ÷ 1株当たり純資産 × 100</p>
+            <p class="card__value" id="roe"></p>
+            <p class="card__text">自己資本を使って利益を上げる効率。高いほど効率がよい</p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">配当利回り</h3>
+            <p class="card__text">1株当たり年間配当金 ÷ 株価 × 100</p>
+            <p class="card__value" id="dividendYield"></p>
+            <p class="card__text">投資額に対する配当の割合。株価が下がると高くなる</p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">配当性向</h3>
+            <p class="card__text">1株当たり年間配当金 ÷ 1株当たり純利益 × 100</p>
+            <p class="card__value" id="payoutRatio"></p>
+            <p class="card__text">利益のうち配当に回した割合</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

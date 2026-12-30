@@ -7,8 +7,8 @@
 
 ## ノート
 
-まだありません。`notes/` に追加します。
+- [株式の指標](notes/stock-indicators.md)
 
 ## 計算UI
 
-まだありません。`simulators/` に追加します。
+- [株式の指標](https://k22o.github.io/fp-simulator/3_finance/simulators/stock-indicators/)

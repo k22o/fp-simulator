@@ -1,3 +1,5 @@
+import { roundTo } from "../../../shared/round";
+
 /** @param rate 年利（2%なら0.02） @param years 年数 */
 type Compute = (rate: number, years: number) => number;
 
@@ -60,8 +62,8 @@ export const COEFFICIENTS: readonly Coefficient[] = [
 
 /** 試験の係数表と同じく、小数点以下3桁に四捨五入する */
 export const roundCoefficient = (value: number): number =>
-  Math.round(value * 1000) / 1000;
+  roundTo(value, 3);
 
 /** 金額に係数を掛け、円未満を四捨五入する */
 export const applyCoefficient = (amount: number, value: number): number =>
-  Math.round(amount * value);
+  roundTo(amount * value, 0);

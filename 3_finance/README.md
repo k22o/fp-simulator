@@ -7,6 +7,8 @@
 
 ## ノート
 
+- [経済と金融の基礎](notes/economy.md)
+- [金融商品と税金](notes/products.md)
 - [株式の指標](notes/stock-indicators.md)
 - [債券の利回り](notes/bond-yields.md)
 

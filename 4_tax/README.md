@@ -9,6 +9,7 @@
 
 - [税の全体像](notes/overview.md)
 - [所得税の速算](notes/income-tax.md)
+- [所得控除と税額控除](notes/deductions.md)
 
 ## 計算UI
 

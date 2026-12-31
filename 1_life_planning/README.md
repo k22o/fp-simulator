@@ -7,8 +7,11 @@
 
 ## ノート
 
+- [FPの基本と資金計画](notes/planning-and-funds.md)
 - [6つの係数](notes/six-coefficients.md)
 - [キャッシュフロー表](notes/cash-flow.md)
+- [社会保険](notes/social-insurance.md)
+- [公的年金と私的年金](notes/pension.md)
 - [老齢基礎年金の額](notes/basic-pension.md)
 
 ## 計算UI

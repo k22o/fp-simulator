@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>不動産の譲渡所得 | FP3級 計算シミュレーター</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p><a href="../../../">トップページ</a></p>
+      <h1 class="page__title">不動産の譲渡所得</h1>
+      <p class="page__text">
+        土地や建物を売ったときの譲渡所得と、所得税・復興特別所得税・住民税を計算します。
+      </p>
+      <p class="page__text">
+        <span id="lawBaseDate"></span>時点の法令で、2026年に売った場合の税額を計算します。
+      </p>
+
+      <section class="page__section">
+        <h2 class="page__heading">条件</h2>
+        <p class="page__text">
+          建物の取得費は、減価償却費を引いた後の金額を入力してください。取得費が分からない場合は0を入力します。
+        </p>
+        <form class="page__body fieldList" id="form" novalidate>
+          <div class="field">
+            <label class="field__label" for="price">譲渡価額（万円）</label>
+            <input
+              class="field__input"
+              id="price"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="100000"
+              step="1"
+              value="5000"
+              required
+              aria-describedby="priceError"
+            />
+            <p class="field__error" id="priceError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="acquisitionCost">取得費（万円）</label>
+            <input
+              class="field__input"
+              id="acquisitionCost"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="100000"
+              step="1"
+              value="3000"
+              required
+              aria-describedby="acquisitionCostError"
+            />
+            <p class="field__error" id="acquisitionCostError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sellingCost">譲渡費用（万円）</label>
+            <input
+              class="field__input"
+              id="sellingCost"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="100000"
+              step="1"
+              value="200"
+              required
+              aria-describedby="sellingCostError"
+            />
+            <p class="field__error" id="sellingCostError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="period">所有期間</label>
+            <select class="field__input" id="period" aria-describedby="periodHelp">
+              <option value="upTo5">5年以下</option>
+              <option value="upTo10" selected>5年超 10年以下</option>
+              <option value="over10">10年超</option>
+            </select>
+            <p id="periodHelp">売った年の1月1日時点</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="property">売ったもの</label>
+            <select class="field__input" id="property" aria-describedby="propertyHelp">
+              <option value="other">マイホーム以外</option>
+              <option value="home">マイホーム</option>
+            </select>
+            <p id="propertyHelp">
+              マイホームは要件を満たすものとして、特別控除と、10年超なら軽減税率を使う
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <section class="page__section" id="result" hidden>
+        <h2 class="page__heading">結果</h2>
+        <p class="page__text" id="summary"></p>
+        <p class="page__text">
+          課税譲渡所得金額は1,000円未満を、復興特別所得税は1円未満を切り捨てています。
+        </p>
+        <ul class="page__body cardList">
+          <li class="card">
+            <h3 class="card__title">譲渡所得金額</h3>
+            <p class="card__text" id="gainFormula"></p>
+            <p class="card__value" id="gain"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">課税譲渡所得金額</h3>
+            <p class="card__text" id="taxableGainFormula"></p>
+            <p class="card__value" id="taxableGain"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">所得税</h3>
+            <p class="card__text" id="incomeTaxFormula"></p>
+            <p class="card__value" id="incomeTax"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">復興特別所得税</h3>
+            <p class="card__text" id="reconstructionTaxFormula"></p>
+            <p class="card__value" id="reconstructionTax"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">住民税</h3>
+            <p class="card__text" id="residentTaxFormula"></p>
+            <p class="card__value" id="residentTax"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">税額の合計</h3>
+            <p class="card__text">所得税 ＋ 復興特別所得税 ＋ 住民税</p>
+            <p class="card__value" id="total"></p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

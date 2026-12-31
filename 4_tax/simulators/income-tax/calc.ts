@@ -1,9 +1,6 @@
 import { calcQuickTax } from "../../../shared/quickTax";
-import {
-  INCOME_TAX_BRACKETS,
-  RECONSTRUCTION_TAX_RATE,
-} from "../../../shared/rate";
-import { roundTo } from "../../../shared/round";
+import { INCOME_TAX_BRACKETS } from "../../../shared/rate";
+import { calcReconstructionTax } from "../../../shared/reconstructionTax";
 
 /** 課税所得金額（円）から、所得税と復興特別所得税を求める */
 export const calcIncomeTax = (income: number) => {
@@ -14,10 +11,7 @@ export const calcIncomeTax = (income: number) => {
     deduction,
     tax: incomeTax,
   } = calcQuickTax(INCOME_TAX_BRACKETS, taxableIncome);
-  // 1円未満は切り捨てる。先にroundToで小数の誤差を落とす
-  const reconstructionTax = Math.floor(
-    roundTo((incomeTax * RECONSTRUCTION_TAX_RATE) / 100, 3),
-  );
+  const reconstructionTax = calcReconstructionTax(incomeTax);
 
   return {
     taxableIncome,

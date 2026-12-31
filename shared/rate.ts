@@ -86,3 +86,46 @@ export const GIFT_TAX_BRACKETS = {
     { max: Infinity, rate: 55, deduction: 6_400_000 },
   ],
 } as const;
+
+/**
+ * 土地建物の概算取得費。譲渡価額に対する割合（%）。
+ * https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3258.htm
+ */
+export const ESTIMATED_ACQUISITION_COST_RATE = 5;
+
+/**
+ * マイホームを売ったときの特別控除額の上限。
+ * https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3302.htm
+ */
+export const HOME_SALE_DEDUCTION = 30_000_000;
+
+/**
+ * 土地建物の譲渡所得に掛ける税率。maxは、課税譲渡所得金額の上限。
+ * 短期: https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3211.htm
+ * 長期: https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm
+ * 軽減税率: https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3305.htm
+ * 軽減税率の住民税: 地方税法附則34条の3 https://laws.e-gov.go.jp/law/325AC0000000226
+ */
+export const REAL_ESTATE_GAIN_TAX_BRACKETS = {
+  /** 短期譲渡所得 */
+  short: {
+    incomeTax: [{ max: Infinity, rate: 30, deduction: 0 }],
+    residentTax: [{ max: Infinity, rate: 9, deduction: 0 }],
+  },
+  /** 長期譲渡所得 */
+  long: {
+    incomeTax: [{ max: Infinity, rate: 15, deduction: 0 }],
+    residentTax: [{ max: Infinity, rate: 5, deduction: 0 }],
+  },
+  /** 所有期間が10年を超えるマイホームの軽減税率 */
+  reduced: {
+    incomeTax: [
+      { max: 60_000_000, rate: 10, deduction: 0 },
+      { max: Infinity, rate: 15, deduction: 3_000_000 },
+    ],
+    residentTax: [
+      { max: 60_000_000, rate: 4, deduction: 0 },
+      { max: Infinity, rate: 5, deduction: 600_000 },
+    ],
+  },
+} as const;

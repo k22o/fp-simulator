@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>老齢基礎年金の額 | FP3級 計算シミュレーター</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p><a href="../../../">トップページ</a></p>
+      <h1 class="page__title">老齢基礎年金の額</h1>
+      <p class="page__text">
+        保険料を納めた月数と受け取り始める年齢から、老齢基礎年金の年額を計算します。
+      </p>
+      <p class="page__text">
+        <span id="lawBaseDate"></span>時点の法令と2026年度の年金額で、1962年4月2日以後に生まれた人の金額を計算します。
+      </p>
+
+      <section class="page__section">
+        <h2 class="page__heading">条件</h2>
+        <p class="page__text">
+          20歳から60歳になるまでの40年（480か月）のうち、それぞれに当てはまる月数を入力してください。会社員や、会社員に扶養される配偶者だった月、産前産後の免除の月は、納付した月に含めます。未納の月は入力しません。
+        </p>
+        <p class="page__text">
+          免除された月は、2009年4月以後のものとして計算します。一部免除は、残りの保険料を納めた月だけを入力してください。納付猶予の欄には、学生納付特例の月も含めます。
+        </p>
+        <form
+          class="page__body fieldList"
+          id="form"
+          aria-describedby="formError"
+          novalidate
+        >
+          <div class="field">
+            <label class="field__label" for="paid">納付（か月）</label>
+            <input
+              class="field__input"
+              id="paid"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="480"
+              step="1"
+              value="420"
+              required
+              aria-describedby="paidError"
+            />
+            <p class="field__error" id="paidError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fullExempt">全額免除（か月）</label>
+            <input
+              class="field__input"
+              id="fullExempt"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="480"
+              step="1"
+              value="24"
+              required
+              aria-describedby="fullExemptError"
+            />
+            <p class="field__error" id="fullExemptError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="threeQuarterExempt">4分の3免除（か月）</label>
+            <input
+              class="field__input"
+              id="threeQuarterExempt"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="480"
+              step="1"
+              value="0"
+              required
+              aria-describedby="threeQuarterExemptError"
+            />
+            <p class="field__error" id="threeQuarterExemptError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="halfExempt">半額免除（か月）</label>
+            <input
+              class="field__input"
+              id="halfExempt"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="480"
+              step="1"
+              value="0"
+              required
+              aria-describedby="halfExemptError"
+            />
+            <p class="field__error" id="halfExemptError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="quarterExempt">4分の1免除（か月）</label>
+            <input
+              class="field__input"
+              id="quarterExempt"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="480"
+              step="1"
+              value="0"
+              required
+              aria-describedby="quarterExemptError"
+            />
+            <p class="field__error" id="quarterExemptError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="postponed">納付猶予など（か月）</label>
+            <input
+              class="field__input"
+              id="postponed"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="480"
+              step="1"
+              value="36"
+              required
+              aria-describedby="postponedError"
+            />
+            <p class="field__error" id="postponedError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="additional">付加保険料の納付（か月）</label>
+            <input
+              class="field__input"
+              id="additional"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="480"
+              step="1"
+              value="0"
+              required
+              aria-describedby="additionalError"
+            />
+            <p class="field__error" id="additionalError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="startYears">受け取り始める年齢（歳）</label>
+            <input
+              class="field__input"
+              id="startYears"
+              type="number"
+              inputmode="numeric"
+              min="60"
+              max="75"
+              step="1"
+              value="65"
+              required
+              aria-describedby="startYearsError"
+            />
+            <p class="field__error" id="startYearsError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="startExtraMonths">年齢の端数（か月）</label>
+            <input
+              class="field__input"
+              id="startExtraMonths"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="11"
+              step="1"
+              value="0"
+              required
+              aria-describedby="startExtraMonthsError"
+            />
+            <p class="field__error" id="startExtraMonthsError" aria-live="polite"></p>
+          </div>
+        </form>
+        <p class="field__error" id="formError" aria-live="polite"></p>
+      </section>
+
+      <section class="page__section" id="result" hidden>
+        <h2 class="page__heading">結果</h2>
+        <p class="page__text">年金額は、1円未満を四捨五入しています。</p>
+        <ul class="page__body cardList">
+          <li class="card">
+            <h3 class="card__title">年金額に数える月数</h3>
+            <p class="card__text" id="countedMonthsFormula"></p>
+            <p class="card__value" id="countedMonths"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">65歳から受け取る場合の年額</h3>
+            <p class="card__text" id="standardAmountFormula"></p>
+            <p class="card__value" id="standardAmount"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">繰上げ・繰下げによる増減</h3>
+            <p class="card__text" id="adjustmentRateFormula"></p>
+            <p class="card__value" id="adjustmentRate"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">老齢基礎年金の年額</h3>
+            <p class="card__text" id="basicPensionFormula"></p>
+            <p class="card__value" id="basicPension"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">付加年金の年額</h3>
+            <p class="card__text" id="additionalPensionFormula"></p>
+            <p class="card__value" id="additionalPension"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">合計の年額</h3>
+            <p class="card__text">老齢基礎年金 ＋ 付加年金</p>
+            <p class="card__value" id="total"></p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

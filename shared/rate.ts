@@ -129,3 +129,39 @@ export const REAL_ESTATE_GAIN_TAX_BRACKETS = {
     ],
   },
 } as const;
+
+/**
+ * 老齢基礎年金の満額（年額）。2026年度の、1956年4月2日以後に生まれた人の金額。
+ * https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html
+ */
+export const BASIC_PENSION_FULL_AMOUNT = 847_300;
+
+/**
+ * 保険料を納めた月を8としたときの、免除された月の数え方。2009年4月以後の期間に使う。
+ * https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html
+ */
+export const BASIC_PENSION_EIGHTHS = {
+  paid: 8,
+  quarterExempt: 7,
+  halfExempt: 6,
+  threeQuarterExempt: 5,
+  fullExempt: 4,
+} as const;
+
+/**
+ * 繰上げで1か月ごとに減る率（%）。1962年4月2日以後に生まれた人の率。
+ * https://www.nenkin.go.jp/service/jukyu/roureinenkin/kuriage-kurisage/20140421-01.html
+ */
+export const PENSION_EARLY_RATE = 0.4;
+
+/**
+ * 繰下げで1か月ごとに増える率（%）。
+ * https://www.nenkin.go.jp/service/jukyu/roureinenkin/kuriage-kurisage/20140421-02.html
+ */
+export const PENSION_DEFERRED_RATE = 0.7;
+
+/**
+ * 付加保険料を納めた1か月ごとに増える、付加年金の年額。
+ * https://www.nenkin.go.jp/service/kokunen/hokenryo/fukanofu.html
+ */
+export const ADDITIONAL_PENSION_PER_MONTH = 200;

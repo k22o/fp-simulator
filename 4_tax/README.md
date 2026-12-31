@@ -7,8 +7,9 @@
 
 ## ノート
 
-まだありません。`notes/` に追加します。
+- [税の全体像](notes/overview.md)
+- [所得税の速算](notes/income-tax.md)
 
 ## 計算UI
 
-まだありません。`simulators/` に追加します。
+- [所得税の速算](https://k22o.github.io/fp-simulator/4_tax/simulators/income-tax/)

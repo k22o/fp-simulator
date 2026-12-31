@@ -1,7 +1,6 @@
-const integer = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 0 });
-
-/** 1219000 → "1,219,000" */
-export const formatNumber = (value: number): string => integer.format(value);
+/** 1219000 → "1,219,000"。小数は、maxDigitsを指定すると必要な桁だけ表示する */
+export const formatNumber = (value: number, maxDigits = 0): string =>
+  value.toLocaleString("ja-JP", { maximumFractionDigits: maxDigits });
 
 /** (1234.5, 2) → "1,234.50" */
 export const formatDecimal = (value: number, digits: number): string =>

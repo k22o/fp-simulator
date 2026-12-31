@@ -7,8 +7,8 @@
 
 ## ノート
 
-まだありません。`notes/` に追加します。
+- [建蔽率・容積率](notes/building-ratios.md)
 
 ## 計算UI
 
-まだありません。`simulators/` に追加します。
+- [建蔽率・容積率](https://k22o.github.io/fp-simulator/5_real_estate/simulators/building-ratios/)

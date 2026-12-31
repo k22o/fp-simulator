@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>建蔽率・容積率 | FP3級 計算シミュレーター</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p><a href="../../../">トップページ</a></p>
+      <h1 class="page__title">建蔽率・容積率</h1>
+      <p class="page__text">
+        敷地に建てられる建物の、建築面積と延べ面積の上限を計算します。
+      </p>
+      <p class="page__text">
+        複数の道路に面している場合は、最も広い道路の幅を入力します。幅4m未満の道路でセットバックが必要な場合は、道路の幅に4mを、敷地面積にセットバック部分を除いた面積を入力します。
+      </p>
+
+      <section class="page__section">
+        <h2 class="page__heading">条件</h2>
+        <form class="page__body fieldList fieldList--pair" id="form" novalidate>
+          <div class="field">
+            <label class="field__label" for="siteArea">敷地面積（㎡）</label>
+            <input
+              class="field__input"
+              id="siteArea"
+              type="number"
+              inputmode="decimal"
+              min="1"
+              max="100000"
+              step="any"
+              value="300"
+              required
+              aria-describedby="siteAreaError"
+            />
+            <p class="field__error" id="siteAreaError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="roadWidth">前面道路の幅（m）</label>
+            <input
+              class="field__input"
+              id="roadWidth"
+              type="number"
+              inputmode="decimal"
+              min="4"
+              max="100"
+              step="any"
+              value="4.5"
+              required
+              aria-describedby="roadWidthError"
+            />
+            <p class="field__error" id="roadWidthError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="coverageRatio">指定建蔽率（%）</label>
+            <input
+              class="field__input"
+              id="coverageRatio"
+              type="number"
+              inputmode="decimal"
+              min="30"
+              max="80"
+              step="10"
+              value="60"
+              required
+              aria-describedby="coverageRatioError"
+            />
+            <p class="field__error" id="coverageRatioError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="floorAreaRatio">指定容積率（%）</label>
+            <input
+              class="field__input"
+              id="floorAreaRatio"
+              type="number"
+              inputmode="decimal"
+              min="50"
+              max="1300"
+              step="10"
+              value="200"
+              required
+              aria-describedby="floorAreaRatioError"
+            />
+            <p class="field__error" id="floorAreaRatioError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="zoneType">用途地域</label>
+            <select class="field__input" id="zoneType">
+              <option value="residential">住居系</option>
+              <option value="other">住居系以外（商業系・工業系など）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="corner">特定行政庁が指定する角地</label>
+            <select class="field__input" id="corner">
+              <option value="no">当てはまらない</option>
+              <option value="yes">当てはまる（＋10%）</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label class="field__label" for="fireRelaxation">防火の規制と建物による建蔽率の緩和</label>
+            <select class="field__input" id="fireRelaxation">
+              <option value="none">当てはまらない</option>
+              <option value="fire">防火地域に耐火建築物等を建てる（＋10%、指定建蔽率80%なら制限なし）</option>
+              <option value="quasiFire">準防火地域に耐火建築物等か準耐火建築物等を建てる（＋10%）</option>
+            </select>
+          </div>
+        </form>
+      </section>
+
+      <section class="page__section" id="result" hidden>
+        <h2 class="page__heading">結果</h2>
+        <p class="page__text">
+          面積は、小数点以下第3位を四捨五入しています。前面道路の幅が12m未満の場合は、幅（m）に住居系なら4/10、それ以外なら6/10を掛けた容積率と、指定容積率を比べます。
+        </p>
+        <ul class="page__body cardList">
+          <li class="card">
+            <h3 class="card__title">建蔽率の上限</h3>
+            <p class="card__text" id="coverageReason"></p>
+            <p class="card__value" id="appliedCoverageRatio"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">建築面積の上限</h3>
+            <p class="card__text">敷地面積 × 建蔽率の上限</p>
+            <p class="card__value" id="buildingArea"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">容積率の上限</h3>
+            <p class="card__text" id="floorAreaReason"></p>
+            <p class="card__value" id="appliedFloorAreaRatio"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">延べ面積の上限</h3>
+            <p class="card__text">敷地面積 × 容積率の上限</p>
+            <p class="card__value" id="totalFloorArea"></p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

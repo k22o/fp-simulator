@@ -25,3 +25,27 @@ export const INCOME_TAX_BRACKETS = [
  * 2027年分からは1.1%に下がり、防衛特別所得税1%が加わる（合計は2.1%のまま）。
  */
 export const RECONSTRUCTION_TAX_RATE = 2.1;
+
+/**
+ * 相続税の基礎控除額。「base ＋ perHeir × 法定相続人の数」で求める。
+ * https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm
+ */
+export const INHERITANCE_TAX_BASIC_DEDUCTION = {
+  base: 30_000_000,
+  perHeir: 6_000_000,
+} as const;
+
+/**
+ * 相続税の速算表。maxは、法定相続分に応ずる取得金額の上限。
+ * https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm
+ */
+export const INHERITANCE_TAX_BRACKETS = [
+  { max: 10_000_000, rate: 10, deduction: 0 },
+  { max: 30_000_000, rate: 15, deduction: 500_000 },
+  { max: 50_000_000, rate: 20, deduction: 2_000_000 },
+  { max: 100_000_000, rate: 30, deduction: 7_000_000 },
+  { max: 200_000_000, rate: 40, deduction: 17_000_000 },
+  { max: 300_000_000, rate: 45, deduction: 27_000_000 },
+  { max: 600_000_000, rate: 50, deduction: 42_000_000 },
+  { max: Infinity, rate: 55, deduction: 72_000_000 },
+] as const;

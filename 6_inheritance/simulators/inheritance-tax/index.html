@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>相続税の総額 | FP3級 計算シミュレーター</title>
+    <link rel="stylesheet" href="/shared/style.css" />
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <p><a href="../../../">トップページ</a></p>
+      <h1 class="page__title">相続税の総額</h1>
+      <p class="page__text">
+        遺産の金額と相続人から、相続人全員分の相続税の合計（相続税の総額）を計算します。
+      </p>
+      <p class="page__text">
+        <span id="lawBaseDate"></span>時点の法令で計算します。総額を各相続人に割り振った後の、配偶者の税額軽減や2割加算は含めません。
+      </p>
+
+      <section class="page__section">
+        <h2 class="page__heading">条件</h2>
+        <p class="page__text">
+          課税価格の合計額は、遺産に死亡保険金や一定の生前贈与などを足し、非課税の財産、債務、葬式費用を引いた後の金額です。相続を放棄した人がいる場合は、放棄がなかったものとして相続人を選び、人数を入力します。養子は、実の子がいれば1人まで、いなければ2人までを子の人数に含めます。
+        </p>
+        <p class="page__text">
+          代襲相続などで、相続分が人数で均等にならない場合は計算できません。
+        </p>
+        <form class="page__body fieldList" id="form" novalidate>
+          <div class="field">
+            <label class="field__label" for="estate">課税価格の合計額（万円）</label>
+            <input
+              class="field__input"
+              id="estate"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="1000000"
+              step="1"
+              value="20000"
+              required
+              aria-describedby="estateError"
+            />
+            <p class="field__error" id="estateError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="heirs">法定相続人</label>
+            <select class="field__input" id="heirs">
+              <option value="spouse-child">配偶者と子</option>
+              <option value="spouse-parent">配偶者と父母</option>
+              <option value="spouse-sibling">配偶者と兄弟姉妹</option>
+              <option value="spouse-none">配偶者のみ</option>
+              <option value="noSpouse-child">子のみ</option>
+              <option value="noSpouse-parent">父母のみ</option>
+              <option value="noSpouse-sibling">兄弟姉妹のみ</option>
+            </select>
+          </div>
+          <div class="field" id="heirCountField">
+            <label class="field__label" for="heirCount">配偶者以外の人数（人）</label>
+            <input
+              class="field__input"
+              id="heirCount"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="20"
+              step="1"
+              value="2"
+              required
+              aria-describedby="heirCountError"
+            />
+            <p class="field__error" id="heirCountError" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="page__section" id="result" hidden>
+        <h2 class="page__heading">結果</h2>
+        <ul class="page__body cardList">
+          <li class="card">
+            <h3 class="card__title">基礎控除額</h3>
+            <p class="card__text" id="basicDeductionFormula"></p>
+            <p class="card__value" id="basicDeduction"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">課税遺産総額</h3>
+            <p class="card__text">課税価格の合計額 − 基礎控除額</p>
+            <p class="card__value" id="taxableEstate"></p>
+          </li>
+          <li class="card">
+            <h3 class="card__title">相続税の総額</h3>
+            <p class="card__text" id="totalTaxFormula"></p>
+            <p class="card__value" id="totalTax"></p>
+          </li>
+        </ul>
+        <h3 class="page__text" id="tableHeading">1人当たりの内訳</h3>
+        <p class="page__text">
+          取得金額は、法定相続分どおりに分けたと仮定した金額です。取得金額は1,000円未満を、相続税の総額は100円未満を切り捨てています。
+        </p>
+        <div
+          class="page__body scrollArea"
+          role="region"
+          aria-labelledby="tableHeading"
+          tabindex="0"
+        >
+          <table class="dataTable">
+            <thead>
+              <tr>
+                <th class="dataTable__cell dataTable__cell--heading" scope="col">相続人</th>
+                <th class="dataTable__cell" scope="col">法定相続分</th>
+                <th class="dataTable__cell" scope="col">取得金額</th>
+                <th class="dataTable__cell" scope="col">税率</th>
+                <th class="dataTable__cell" scope="col">控除額</th>
+                <th class="dataTable__cell" scope="col">税額</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

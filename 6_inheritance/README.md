@@ -7,8 +7,8 @@
 
 ## ノート
 
-まだありません。`notes/` に追加します。
+- [相続税の総額](notes/inheritance-tax.md)
 
 ## 計算UI
 
-まだありません。`simulators/` に追加します。
+- [相続税の総額](https://k22o.github.io/fp-simulator/6_inheritance/simulators/inheritance-tax/)

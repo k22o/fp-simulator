@@ -23,6 +23,8 @@ export const INCOME_TAX_BRACKETS = [
 /**
  * 復興特別所得税の税率。所得税額に掛ける。
  * 2027年分からは1.1%に下がり、防衛特別所得税1%が加わる（合計は2.1%のまま）。
+ * https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm
+ * https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.htm
  */
 export const RECONSTRUCTION_TAX_RATE = 2.1;
 

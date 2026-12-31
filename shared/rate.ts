@@ -51,3 +51,38 @@ export const INHERITANCE_TAX_BRACKETS = [
   { max: 600_000_000, rate: 50, deduction: 42_000_000 },
   { max: Infinity, rate: 55, deduction: 72_000_000 },
 ] as const;
+
+/**
+ * 贈与税（暦年課税）の基礎控除額。もらった人1人につき、1年間でこの金額。
+ * https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm
+ */
+export const GIFT_TAX_BASIC_DEDUCTION = 1_100_000;
+
+/**
+ * 贈与税の速算表。maxは、基礎控除後の課税価格の上限。
+ * https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm
+ */
+export const GIFT_TAX_BRACKETS = {
+  /** 一般税率 */
+  general: [
+    { max: 2_000_000, rate: 10, deduction: 0 },
+    { max: 3_000_000, rate: 15, deduction: 100_000 },
+    { max: 4_000_000, rate: 20, deduction: 250_000 },
+    { max: 6_000_000, rate: 30, deduction: 650_000 },
+    { max: 10_000_000, rate: 40, deduction: 1_250_000 },
+    { max: 15_000_000, rate: 45, deduction: 1_750_000 },
+    { max: 30_000_000, rate: 50, deduction: 2_500_000 },
+    { max: Infinity, rate: 55, deduction: 4_000_000 },
+  ],
+  /** 特例税率。1月1日に18歳以上の人が、父母や祖父母などからもらった場合に使う */
+  special: [
+    { max: 2_000_000, rate: 10, deduction: 0 },
+    { max: 4_000_000, rate: 15, deduction: 100_000 },
+    { max: 6_000_000, rate: 20, deduction: 300_000 },
+    { max: 10_000_000, rate: 30, deduction: 900_000 },
+    { max: 15_000_000, rate: 40, deduction: 1_900_000 },
+    { max: 30_000_000, rate: 45, deduction: 2_650_000 },
+    { max: 45_000_000, rate: 50, deduction: 4_150_000 },
+    { max: Infinity, rate: 55, deduction: 6_400_000 },
+  ],
+} as const;
